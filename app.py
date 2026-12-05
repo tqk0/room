@@ -455,7 +455,7 @@ if "last_result" not in st.session_state:
     st.session_state["last_result"] = None
 
 st.title("🏍️ 4mini キャブセッティング診断")
-st.caption("個人制作の非公式ツール｜4mini（10車種）＋ FTR223 / ボルティー250 × 人気18キャブ対応")
+st.caption("個人制作の非公式ツール｜4mini（10車種 × 人気19キャブ対応")
 
 # --- 1. マシン仕様入力 ---
 st.header("1. 車体・エンジン・吸排気の仕様")
