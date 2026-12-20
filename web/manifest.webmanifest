@@ -1,0 +1,36 @@
+{
+    "background_color": "#f4f0e8",
+    "categories": [
+        "utilities"
+    ],
+    "description": "モンキー・エイプ・カブなど4mini専用のキャブレターセッティング診断。車種、キャブ、吸排気仕様と症状から次の調整案を提示します。",
+    "display": "standalone",
+    "icons": [
+        {
+            "purpose": "any",
+            "sizes": "192x192",
+            "src": "icons/icon-192.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "any",
+            "sizes": "512x512",
+            "src": "icons/icon-512.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "maskable",
+            "sizes": "512x512",
+            "src": "icons/icon-maskable-512.png",
+            "type": "image/png"
+        }
+    ],
+    "id": ".",
+    "lang": "ja",
+    "name": "4mini専用 キャブセッティング診断",
+    "orientation": "portrait",
+    "scope": ".",
+    "short_name": "キャブ診断",
+    "start_url": ".",
+    "theme_color": "#c73722"
+}

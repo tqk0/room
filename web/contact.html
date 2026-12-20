@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4mini専用キャブセッティング診断へのお問い合わせ案内。">
+  <title>お問い合わせ | 4mini キャブセッティング診断</title>
+  <link rel="stylesheet" href="styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3082080518690697" crossorigin="anonymous"></script>
+  <meta name="theme-color" content="#c73722">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="キャブ診断">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <main class="shell">
+    <header class="page-hero">
+      <p class="eyebrow">CONTACT</p>
+      <h1>お問い合わせ</h1>
+      <nav class="site-nav" aria-label="サイト内リンク">
+        <a href="index.html">診断トップ</a>
+        <a href="guide-main-jet.html">メインジェット解説</a>
+        <a href="guide-slow-jet.html">スロージェット解説</a>
+        <a href="guide-air-screw.html">エアスクリュー解説</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="about.html">運営者情報</a>
+      </nav>
+    </header>
+
+    <article class="article">
+      <p>当サイトの内容に関するご意見・ご感想、掲載内容の誤りのご指摘などを受け付けるためのページです。</p>
+      <div class="callout">
+        <p>現在、お問い合わせフォームは準備中です。受付開始までしばらくお待ちください。</p>
+      </div>
+
+      <h2>お問い合わせの前に</h2>
+      <ul>
+        <li>診断結果は一般的な目安です。個別の車両の不調診断や修理のご相談には対応できません。</li>
+        <li>セッティングの基礎については、<a href="guide-main-jet.html">メインジェット</a>・<a href="guide-slow-jet.html">スロージェット</a>・<a href="guide-air-screw.html">エアスクリュー</a>の各解説記事をご覧ください。</li>
+        <li>広告やCookieの取り扱いについては<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</li>
+      </ul>
+
+      <h2>お問い合わせフォーム（準備中）</h2>
+      <form aria-label="お問い合わせフォーム（準備中）">
+        <div class="grid">
+          <label>お名前（ニックネーム可）<input type="text" name="name" disabled></label>
+          <label>件名
+            <select name="subject" disabled>
+              <option>ご意見・ご感想</option>
+              <option>掲載内容の誤りの指摘</option>
+              <option>その他</option>
+            </select>
+          </label>
+          <label>本文<textarea name="message" rows="6" disabled style="width:100%;padding:10px 12px;border:1px solid #bdb4a5;border-radius:10px;background:white;color:var(--ink);font:inherit;font-weight:500"></textarea></label>
+        </div>
+        <button class="primary" type="button" disabled style="opacity:.55;cursor:not-allowed">送信（準備中）</button>
+        <p class="hint">フォームは現在利用できません。入力内容が送信されることはありません。</p>
+      </form>
+    </article>
+
+    <footer>
+      <ul class="footer-links">
+        <li><a href="index.html">診断トップ</a></li>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+        <li><a href="about.html">運営者情報</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul>
+      <p>4mini キャブセッティング診断は個人制作の非公式な参考ツールです。各メーカーとは関係ありません。</p>
+    </footer>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

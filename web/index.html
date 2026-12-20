@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="モンキー・エイプ・カブなど4mini専用のキャブレターセッティング診断。車種、キャブ、吸排気仕様と症状から次の調整案を提示します。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="4mini専用 キャブセッティング診断">
+  <meta property="og:description" content="モンキー・エイプ・カブなど4mini専用。車体仕様と今の症状から、次に試すジェット・クリップ・スクリュー位置を提案します。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="4mini専用 キャブセッティング診断">
+  <meta name="twitter:description" content="モンキー・エイプ・カブなど4mini専用のキャブレターセッティング診断。">
+  <title>4mini専用 キャブセッティング診断</title>
+  <link rel="stylesheet" href="styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3082080518690697" crossorigin="anonymous"></script>
+  <meta name="theme-color" content="#c73722">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="キャブ診断">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">4MINI CARBURETOR TUNING</p>
+      <p class="hero-badge">4mini専用</p>
+      <h1><span>4mini</span> キャブセッティング診断</h1>
+      <p class="hero-lead">モンキー・エイプ・カブなど、4miniのための診断ツールです。車体仕様と今の症状から、次に試すジェット・クリップ・スクリュー位置を提案します。</p>
+      <ul class="hero-models" aria-label="対象車種の例">
+        <li>モンキー</li>
+        <li>エイプ</li>
+        <li>カブ</li>
+        <li>ゴリラ</li>
+        <li>シャリー</li>
+        <li>ダックス</li>
+      </ul>
+      <p class="meta">4mini 10車種 × 19キャブ対応 / 登録不要</p>
+    </header>
+
+    <form id="diagnosis-form">
+      <section class="card" aria-labelledby="spec-heading">
+        <div class="section-head"><span>01</span><h2 id="spec-heading">車体・エンジン・吸排気</h2></div>
+        <div class="grid two">
+          <label>車種<select id="bike"></select></label>
+          <label>排気量<select id="cc"></select></label>
+          <label>ヘッド・カム<select id="head"></select></label>
+          <label>キャブレター<select id="carb"></select></label>
+          <label>エアクリーナー<select id="air"></select></label>
+          <label>エキパイ・サイレンサー<select id="exhaust"></select></label>
+        </div>
+        <fieldset>
+          <legend>現在の気温環境</legend>
+          <div id="season" class="segmented"></div>
+        </fieldset>
+        <div id="machine-note" class="note" aria-live="polite"></div>
+        <h3>この仕様の基準セッティング</h3>
+        <div id="base-result" class="metrics"></div>
+        <p class="hint">あくまでスタート地点の目安です。迷ったら基準より少し濃いめから始めると安全です。</p>
+      </section>
+
+      <section class="card" aria-labelledby="current-heading">
+        <div class="section-head"><span>02</span><h2 id="current-heading">現状と症状</h2></div>
+        <div class="grid four">
+          <label>現在のMJ (#)<input id="current-mj" type="number" min="50" max="300" step="2.5" inputmode="decimal" required></label>
+          <label>現在のSJ (#)<input id="current-sj" type="number" min="10" max="80" step="0.5" inputmode="decimal" required></label>
+          <label>クリップ位置（上から）<select id="current-clip"></select></label>
+          <label><span id="screw-label">AS</span>戻し回転数<input id="current-screw" type="number" min="0" max="4" step="0.25" inputmode="decimal" required></label>
+        </div>
+        <div class="grid">
+          <label>低開度 0〜1/4：アイドリング〜発進<select id="sym-low"></select></label>
+          <label>中開度 1/4〜3/4：巡航・加速中<select id="sym-mid"></select></label>
+          <label>全開域 3/4〜全開：最高速付近<select id="sym-high"></select></label>
+        </div>
+        <fieldset>
+          <legend>その他の症状（複数選択可）</legend>
+          <div id="sym-other" class="checks"></div>
+        </fieldset>
+        <label>プラグの焼け色（確認できた場合）<select id="plug"></select></label>
+        <button class="primary" type="submit">次の推奨セッティングを診断する</button>
+      </section>
+    </form>
+
+    <section id="result" class="card result" aria-labelledby="result-heading" hidden>
+      <div class="section-head"><span>03</span><h2 id="result-heading">次の推奨セッティング案</h2></div>
+      <div id="result-metrics" class="metrics"></div>
+      <h3>調整のポイント</h3>
+      <ul id="advice-list"></ul>
+      <div id="warning-list"></div>
+      <p class="caution">ジェット類は1箇所ずつ変更して試走すると原因が迷子になりにくいです。2次エア吸い、フロート油面、タペット調整不良にも注意してください。</p>
+      <label>試走メモ（任意）<input id="memo" type="text" placeholder="例：MJ110に変えたら谷が消えてきつね色になった"></label>
+      <button id="save-history" class="secondary" type="button">このセッティングを履歴メモに記録する</button>
+      <p id="save-message" class="hint" aria-live="polite"></p>
+    </section>
+
+    <section id="history-section" class="card" aria-labelledby="history-heading" hidden>
+      <div class="section-head"><span>04</span><h2 id="history-heading">今回のセッティング履歴</h2></div>
+      <p class="hint">ページを閉じるとリセットされます。残したい場合はCSVで保存してください。</p>
+      <div class="table-wrap"><table id="history-table"></table></div>
+      <button id="download-csv" class="secondary" type="button">履歴をCSVファイルで保存する</button>
+    </section>
+
+    <footer>
+      <ul class="footer-links">
+        <li><a href="guide-main-jet.html">メインジェットの基礎</a></li>
+        <li><a href="guide-slow-jet.html">スロージェットの基礎</a></li>
+        <li><a href="guide-air-screw.html">エアスクリューの基礎</a></li>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+        <li><a href="about.html">運営者情報</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul>
+      <h2>免責事項・ご利用にあたって</h2>
+      <p>本ツールは4mini専用の個人制作・非公式な参考ツールです。各メーカーとは関係ありません。提示される番手や調整値は一般的な目安で、車両の個体差、気候、経年劣化等により最適値は異なります。</p>
+      <p>作業・走行による故障等のトラブルについて制作者は責任を負いかねます。自己責任のもと、安全に配慮してセッティングを行ってください。</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
